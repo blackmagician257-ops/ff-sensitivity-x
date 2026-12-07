@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101116">
+<title>FF Sensitivity X</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:dark;--bg:#101116;--panel:#1c1e27;--line:#353744;--red:#ff4b52;--muted:#a8a9b4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:15px system-ui,Arial,sans-serif}
+main{max-width:520px;margin:auto;padding:18px 15px 40px}
+header{display:flex;align-items:center;justify-content:space-between;margin:10px 0 20px}
+.eyebrow{color:var(--red);font-size:11px;font-weight:800;letter-spacing:2px}
+h1{font-size:25px;line-height:1.1;margin:5px 0}.sub,.muted{color:var(--muted);font-size:12px}
+.logo{width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,#70252e,#25202b);display:grid;place-items:center;font-size:27px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:13px 0}
+h2{font-size:17px;margin:0 0 13px}
+label{display:block;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.5px;margin:12px 0 6px}
+select,input[type=text]{width:100%;background:#292b35;color:white;border:1px solid #454754;border-radius:10px;padding:12px;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:11px;padding:13px;font-weight:800;font-size:13px;cursor:pointer}
+.primary{background:var(--red);color:white;width:100%;margin-top:16px}
+.secondary{background:#30323d;color:white;border:1px solid #484a56}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
+.item{margin:15px 0}.itemtop{display:flex;justify-content:space-between;align-items:center;font-weight:650;font-size:14px}
+.value{font-size:21px;color:#ff646a;font-weight:850}
+input[type=range]{width:100%;accent-color:var(--red);margin:9px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#292b35;padding:10px;border-radius:10px}.stat b{display:block;font-size:13px;margin-top:4px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:16px 0}
+.tab{background:#242630;color:#ddd;padding:11px 4px;font-size:11px}.tab.active{background:#54262d;color:#ff8589}
+.notice{min-height:20px;color:#ffc0c2;font-size:12px;margin-top:10px}
+.savedrow{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:10px 0;font-size:12px}
+.savedrow:last-child{border:0}.savedrow button{padding:8px 10px}
+footer{text-align:center;color:var(--muted);font-size:10px;line-height:1.5;margin-top:18px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="eyebrow">GAMING COMPANION</div><h1>FF SENSITIVITY <span style="color:var(--red)">X</span></h1><div class="sub">Find your aim. Improve your game.</div></div><div class="logo">🎯</div></header>
+<div class="stats">
+ <div class="stat"><span class="muted">DEVICE</span><b id="statBrand">Redmi</b></div>
+ <div class="stat"><span class="muted">RAM</span><b id="statRam">4 GB</b></div>
+ <div class="stat"><span class="muted">LAYOUT</span><b id="statFinger">2 Finger</b></div>
+</div>
+<section class="panel" id="profile">
+<h2>Your gaming profile</h2>
+<label for="brand">DEVICE BRAND</label><select id="brand"><option>Redmi</option><option>Realme</option><option>Samsung</option><option>Vivo</option><option>OPPO</option><option>Other</option></select>
+<div class="grid"><div><label for="ram">RAM</label><select id="ram"><option>2</option><option>3</option><option selected>4</option><option>6</option><option>8</option><option>12</option></select></div><div><label for="finger">FINGER LAYOUT</label><select id="finger"><option>2</option><option>3</option><option>4</option></select></div></div>
+<label for="style">PLAYSTYLE</label><select id="style"><option>Headshot</option><option>Rush</option><option>Sniper</option><option>Balanced</option></select>
+<label for="scale">SENSITIVITY SCALE</label><select id="scale"><option value="200">0–200</option><option value="100">0–100</option></select>
+<button class="primary" id="generate">⚡ GENERATE SENSITIVITY</button>
+</section>
+<section class="panel" id="results">
+<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h2 style="margin:0">Your sensitivity</h2><span class="eyebrow" id="tag">HEADSHOT</span></div>
+<p class="muted" id="summary">Redmi · 4 GB · 2 Finger · Headshot</p>
+<div id="sliders"></div>
+<div class="actions"><button class="secondary" id="copy">▣ COPY SETTINGS</button><button class="secondary" id="save">♡ SAVE PRESET</button></div>
+<button class="secondary" style="width:100%;margin-top:9px" id="again">↻ GENERATE AGAIN</button>
+<div class="notice" id="notice" role="status">Adjust sliders to fine-tune your starting settings.</div>
+</section>
+<section class="panel" id="saved"><h2>♡ Saved presets</h2><div id="savedList" class="muted">No saved presets yet.</div></section>
+<section class="panel"><h2>🎮 Practice tips</h2><p class="muted">• Test settings in Training Ground.<br>• Adjust one scope at a time.<br>• Keep a comfortable fire-button position.<br>• Compare your control over several practice sessions.</p></section>
+<nav class="tabs"><button class="tab active" data-target="profile">⌂<br>Profile</button><button class="tab" data-target="results">🎯<br>Generator</button><button class="tab" data-target="saved">♡<br>Saved</button><button class="tab" data-target="tips">✦<br>Tips</button></nav>
+<div id="tips" class="panel hidden"><h2>Quick tips</h2><p class="muted">These are independent starting recommendations. Your comfort, device model, screen response and practice matter more than any preset.</p></div>
+<footer>Independent fan-made companion concept. Not affiliated with or endorsed by Garena. No game files or accounts are modified. Sensitivity values are starting points, not guaranteed results.</footer>
+</main>
+<script>
+const names=["General","Red Dot","2X Scope","4X Scope","Sniper Scope","Free Look"];
+const presets={Headshot:[186,180,174,160,92,145],Rush:[192,185,180,166,105,155],Sniper:[165,150,155,170,115,135],Balanced:[178,170,165,155,100,145]};
+const $=id=>document.getElementById(id);
+function vals(){return [...document.querySelectorAll("#sliders input")].map(x=>+x.value)}
+function render(v){let max=+$("scale").value; $("sliders").innerHTML="";names.forEach((n,i)=>{let row=document.createElement("div");row.className="item";let top=document.createElement("div");top.className="itemtop";let label=document.createElement("span");label.textContent=n;let value=document.createElement("span");value.className="value";value.textContent=Math.max(0,Math.min(max,Math.round(v[i])));let input=document.createElement("input");input.type="range";input.min=0;input.max=max;input.value=value.textContent;input.setAttribute("aria-label",n+" sensitivity");input.addEventListener("input",()=>value.textContent=input.value);top.append(label,value);row.append(top,input);$("sliders").append(row)})}
+function generate(){let style=$("style").value,ram=+$("ram").value,finger=+$("finger").value,max=+$("scale").value;let offset=(ram>=8?2:ram<=3?-3:0)+(finger===3?1:finger===4?2:0);let factor=max/200;let v=presets[style].map((x,i)=>Math.round(Math.max(0,Math.min(max,(x+(i===4?Math.round(offset/2):offset))*factor))));render(v);$("tag").textContent=style.toUpperCase();$("summary").textContent=`${$("brand").value} · ${ram} GB · ${finger} Finger · ${style}`;$("statBrand").textContent=$("brand").value;$("statRam").textContent=ram+" GB";$("statFinger").textContent=finger+" Finger";$("notice").textContent="New starting preset generated. Test and fine-tune in game."}
+function saved(){let list=[];try{list=JSON.parse(localStorage.getItem("ffx-saved")||"[]")}catch(e){}let el=$("savedList");el.innerHTML="";if(!list.length){el.textContent="No saved presets yet.";return}list.forEach((p,i)=>{let row=document.createElement("div");row.className="savedrow";let title=document.createElement("span");title.textContent=`${p.name} · ${p.style} · ${p.values.join("/")}`;let load=document.createElement("button");load.className="secondary";load.textContent="LOAD";load.onclick=()=>{$("brand").value=p.brand;$("ram").value=p.ram;$("finger").value=p.finger;$("style").value=p.style;$("scale").value=p.scale;generate();render(p.values);$("notice").textContent="Saved preset loaded."};row.append(title,load);el.append(row)})}
+$("generate").onclick=generate;$("again").onclick=generate;
+$("scale").onchange=()=>{let old=vals();render(old.map(x=>Math.round(x*(+$("scale").value)/(old.reduce((a,b)=>a+b,0)>0?200:200))));$("notice").textContent="Scale changed. Generate a fresh preset if needed."};
+$("copy").onclick=async()=>{let text="FF SENSITIVITY X\n"+names.map((n,i)=>n+": "+vals()[i]).join("\n");try{await navigator.clipboard.writeText(text);$("notice").textContent="Settings copied to clipboard."}catch(e){$("notice").textContent=text}};
+$("save").onclick=()=>{let list=[];try{list=JSON.parse(localStorage.getItem("ffx-saved")||"[]")}catch(e){}list.push({name:"Preset "+(list.length+1),values:vals(),style:$("style").value,brand:$("brand").value,ram:$("ram").value,finger:$("finger").value,scale:$("scale").value});try{localStorage.setItem("ffx-saved",JSON.stringify(list));saved();$("notice").textContent="Preset saved on this device."}catch(e){$("notice").textContent="Storage is unavailable in this browser."}};
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));let id=b.dataset.target;if(id==="tips")$("tips").classList.remove("hidden");$(id).scrollIntoView({behavior:"smooth",block:"center"})});
+render(presets.Headshot);saved();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>

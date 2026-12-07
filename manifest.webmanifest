@@ -1,0 +1,9 @@
+{
+  "name": "FF Sensitivity X",
+  "short_name": "FF Sensitivity X",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#101116",
+  "theme_color": "#101116",
+  "description": "Independent gaming sensitivity recommendation companion."
+}
