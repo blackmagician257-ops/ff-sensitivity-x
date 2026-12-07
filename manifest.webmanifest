@@ -6,4 +6,15 @@
   "background_color": "#101116",
   "theme_color": "#101116",
   "description": "Independent gaming sensitivity recommendation companion."
-}
+}"icons": [
+  {
+    "src": "/ff-sensitivity-x/ff_sensitivity_x_icon_192.png",
+    "sizes": "192x192",
+    "type": "image/png"
+  },
+  {
+    "src": "/ff-sensitivity-x/ff_sensitivity_x_icon_512.png",
+    "sizes": "512x512",
+    "type": "image/png"
+  }
+]
